@@ -38,7 +38,7 @@ public record ProductOrderFilter(
 
     /**
      * Assumption: the spec does not say where these ids live on an order, so the
-     * mock looks for an externalId entry with that externalIdentifierType.
+     * service looks for an externalId entry with that externalIdentifierType.
      */
     private static boolean hasExternalId(ProductOrder order, String idType, String expected) {
         return expected == null || order.getExternalId() != null && order.getExternalId().stream()
