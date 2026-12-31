@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductOrder type="ProductOrder">
+  <billingAccount type="BillingAccountRef">
+    <id>1513</id>
+    <name>Main account</name>
+  </billingAccount>
+</ProductOrder>

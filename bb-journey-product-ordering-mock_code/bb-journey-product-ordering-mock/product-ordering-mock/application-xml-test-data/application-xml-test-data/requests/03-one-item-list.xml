@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductOrder type="ProductOrder">
+  <note type="Note">
+    <id>1</id>
+    <author>Test User</author>
+    <text>Single note sent as XML</text>
+  </note>
+</ProductOrder>

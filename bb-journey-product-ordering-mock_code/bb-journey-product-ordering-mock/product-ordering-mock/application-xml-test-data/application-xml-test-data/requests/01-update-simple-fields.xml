@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductOrder type="ProductOrder">
+  <category>B2B product order</category>
+  <description>Updated with XML</description>
+  <priority>2</priority>
+  <requestedCompletionDate>2027-01-15T10:00:00Z</requestedCompletionDate>
+</ProductOrder>
