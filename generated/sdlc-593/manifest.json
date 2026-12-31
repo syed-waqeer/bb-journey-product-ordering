@@ -1,0 +1,503 @@
+{
+  "storyKey": "SDLC-593",
+  "fixRunId": "fix_915b20cb68",
+  "verdict": "No fix",
+  "summary": "AI Review has no findings. No code changes; handlers stay as generated.",
+  "services": [
+    {
+      "id": "ProductOrderingApplication",
+      "name": "ProductOrderingApplication.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/ProductOrderingApplication.java"
+    },
+    {
+      "id": "AppConfig",
+      "name": "AppConfig.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/config/AppConfig.java"
+    },
+    {
+      "id": "RequestSizeLimitFilter",
+      "name": "RequestSizeLimitFilter.java",
+      "method": "",
+      "path": "",
+      "action": "create",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/config/RequestSizeLimitFilter.java"
+    },
+    {
+      "id": "SampleDataLoader",
+      "name": "SampleDataLoader.java",
+      "method": "",
+      "path": "",
+      "action": "create",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/config/SampleDataLoader.java"
+    },
+    {
+      "id": "CancelProductOrderController",
+      "name": "CancelProductOrderController.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/controller/CancelProductOrderController.java"
+    },
+    {
+      "id": "EventListenerController",
+      "name": "EventListenerController.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/controller/EventListenerController.java"
+    },
+    {
+      "id": "FieldSelector",
+      "name": "FieldSelector.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/controller/FieldSelector.java"
+    },
+    {
+      "id": "HubController",
+      "name": "HubController.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/controller/HubController.java"
+    },
+    {
+      "id": "ProductOrderController",
+      "name": "ProductOrderController.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/controller/ProductOrderController.java"
+    },
+    {
+      "id": "EventPublisher",
+      "name": "EventPublisher.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/event/EventPublisher.java"
+    },
+    {
+      "id": "ApiException",
+      "name": "ApiException.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/exception/ApiException.java"
+    },
+    {
+      "id": "GlobalExceptionHandler",
+      "name": "GlobalExceptionHandler.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/GlobalExceptionHandler.java"
+    },
+    {
+      "id": "JsonPatchEngine",
+      "name": "JsonPatchEngine.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/patch/JsonPatchEngine.java"
+    },
+    {
+      "id": "JsonPatchHandler",
+      "name": "JsonPatchHandler.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/patch/JsonPatchHandler.java"
+    },
+    {
+      "id": "JsonPatchQueryHandler",
+      "name": "JsonPatchQueryHandler.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/patch/JsonPatchQueryHandler.java"
+    },
+    {
+      "id": "MergePatchHandler",
+      "name": "MergePatchHandler.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/patch/MergePatchHandler.java"
+    },
+    {
+      "id": "PatchHandler",
+      "name": "PatchHandler.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/patch/PatchHandler.java"
+    },
+    {
+      "id": "PatchHandlerRegistry",
+      "name": "PatchHandlerRegistry.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/patch/PatchHandlerRegistry.java"
+    },
+    {
+      "id": "XmlCodec",
+      "name": "XmlCodec.java",
+      "method": "",
+      "path": "",
+      "action": "edit",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/patch/XmlCodec.java"
+    },
+    {
+      "id": "XmlPatchHandler",
+      "name": "XmlPatchHandler.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/handler/patch/XmlPatchHandler.java"
+    },
+    {
+      "id": "ApiError",
+      "name": "ApiError.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/ApiError.java"
+    },
+    {
+      "id": "CancelProductOrder",
+      "name": "CancelProductOrder.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/CancelProductOrder.java"
+    },
+    {
+      "id": "EntityRef",
+      "name": "EntityRef.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/EntityRef.java"
+    },
+    {
+      "id": "Extensible",
+      "name": "Extensible.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/Extensible.java"
+    },
+    {
+      "id": "ExternalIdentifier",
+      "name": "ExternalIdentifier.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/ExternalIdentifier.java"
+    },
+    {
+      "id": "Hub",
+      "name": "Hub.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/Hub.java"
+    },
+    {
+      "id": "ItemAction",
+      "name": "ItemAction.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/ItemAction.java"
+    },
+    {
+      "id": "Money",
+      "name": "Money.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/Money.java"
+    },
+    {
+      "id": "Note",
+      "name": "Note.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/Note.java"
+    },
+    {
+      "id": "OrderItemRelationship",
+      "name": "OrderItemRelationship.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/OrderItemRelationship.java"
+    },
+    {
+      "id": "OrderPrice",
+      "name": "OrderPrice.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/OrderPrice.java"
+    },
+    {
+      "id": "Price",
+      "name": "Price.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/Price.java"
+    },
+    {
+      "id": "Product",
+      "name": "Product.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/Product.java"
+    },
+    {
+      "id": "ProductOrder",
+      "name": "ProductOrder.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/ProductOrder.java"
+    },
+    {
+      "id": "ProductOrderItem",
+      "name": "ProductOrderItem.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/ProductOrderItem.java"
+    },
+    {
+      "id": "ProductOrderState",
+      "name": "ProductOrderState.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/ProductOrderState.java"
+    },
+    {
+      "id": "RelatedChannel",
+      "name": "RelatedChannel.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/RelatedChannel.java"
+    },
+    {
+      "id": "RelatedParty",
+      "name": "RelatedParty.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/RelatedParty.java"
+    },
+    {
+      "id": "TaskState",
+      "name": "TaskState.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/model/TaskState.java"
+    },
+    {
+      "id": "CancelProductOrderRepository",
+      "name": "CancelProductOrderRepository.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/repository/CancelProductOrderRepository.java"
+    },
+    {
+      "id": "HubRepository",
+      "name": "HubRepository.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/repository/HubRepository.java"
+    },
+    {
+      "id": "InMemoryRepository",
+      "name": "InMemoryRepository.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/repository/InMemoryRepository.java"
+    },
+    {
+      "id": "ProductOrderRepository",
+      "name": "ProductOrderRepository.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/repository/ProductOrderRepository.java"
+    },
+    {
+      "id": "CancelProductOrderService",
+      "name": "CancelProductOrderService.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/service/CancelProductOrderService.java"
+    },
+    {
+      "id": "HubService",
+      "name": "HubService.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/service/HubService.java"
+    },
+    {
+      "id": "Page",
+      "name": "Page.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/service/Page.java"
+    },
+    {
+      "id": "ProductOrderFilter",
+      "name": "ProductOrderFilter.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/service/ProductOrderFilter.java"
+    },
+    {
+      "id": "ProductOrderService",
+      "name": "ProductOrderService.java",
+      "method": "",
+      "path": "",
+      "action": "existing",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/service/ProductOrderService.java"
+    },
+    {
+      "id": "CancelProductOrderServiceImpl",
+      "name": "CancelProductOrderServiceImpl.java",
+      "method": "",
+      "path": "",
+      "action": "edit",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/service/impl/CancelProductOrderServiceImpl.java"
+    },
+    {
+      "id": "HubServiceImpl",
+      "name": "HubServiceImpl.java",
+      "method": "",
+      "path": "",
+      "action": "edit",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/service/impl/HubServiceImpl.java"
+    },
+    {
+      "id": "ProductOrderServiceImpl",
+      "name": "ProductOrderServiceImpl.java",
+      "method": "",
+      "path": "",
+      "action": "edit",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/java/com/productordering/service/impl/ProductOrderServiceImpl.java"
+    },
+    {
+      "id": "application",
+      "name": "application.yml",
+      "method": "",
+      "path": "",
+      "action": "edit",
+      "language": "YAML",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/resources/application.yml"
+    },
+    {
+      "id": "product-orders",
+      "name": "product-orders.json",
+      "method": "",
+      "path": "",
+      "action": "create",
+      "language": "JSON",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/resources/data/product-orders.json"
+    },
+    {
+      "id": "openapi",
+      "name": "openapi.yaml",
+      "method": "",
+      "path": "",
+      "action": "edit",
+      "language": "YAML",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/main/resources/static/openapi.yaml"
+    },
+    {
+      "id": "ProductOrderApiTest",
+      "name": "ProductOrderApiTest.java",
+      "method": "",
+      "path": "",
+      "action": "edit",
+      "language": "Java",
+      "file": "bb-journey-product-ordering-mock_code/bb-journey-product-ordering-mock/product-ordering-mock/src/test/java/com/productordering/ProductOrderApiTest.java"
+    }
+  ]
+}
