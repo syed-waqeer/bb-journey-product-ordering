@@ -1,4 +1,15 @@
-name: product-ordering
+server:
+  port: 8080
+
+spring:
+  application:
+    name: product-ordering
+  jackson:
+    default-property-inclusion: non_null
+
 product-ordering:
+  # Used to build the href of every resource
+  base-url: http://localhost:8080
+  seed-data: true
   # SDLC-593 R6: refuse a PATCH body larger than this. This service accepts application/xml.
   max-request-bytes: 1048576
