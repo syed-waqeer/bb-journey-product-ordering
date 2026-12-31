@@ -84,11 +84,14 @@ info:
       **4.0.9.BT.33  Changes**
       - Added requestedCompletionDate query param for GET /productOrder/id
 
-  
-
+      **5.0.1 Changes**
+      - SDLC-593 local extension, not a TM Forum patch format: application/xml on PATCH /productOrder/{id} request and 200 response
+      - XML name mappings stay on the schema attributes. XML examples are updateProductOrder_using_xml_request and updateProductOrder_using_xml_response
+      - PATCH responses now include 406 Not Acceptable, 413 Payload Too Large and 415 Unsupported Media Type
+      - A request larger than 1048576 bytes is refused
 
     Copyright © TM Forum 2021. All Rights Reserved
-  version: 5.0.0
+  version: 5.0.1
 servers:
   - url: 'https://serverRoot'
 tags:
@@ -544,8 +547,14 @@ paths:
           $ref: '#/components/responses/404'
         '405':
           $ref: '#/components/responses/405'
+        '406':
+          $ref: '#/components/responses/406'
         '409':
           $ref: '#/components/responses/409'
+        '413':
+          $ref: '#/components/responses/413'
+        '415':
+          $ref: '#/components/responses/415'
         '500':
           $ref: '#/components/responses/500'
         '501':
@@ -9850,8 +9859,26 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+    '406':
+      description: Not Acceptable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
     '409':
       description: Conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '413':
+      description: Payload Too Large
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '415':
+      description: Unsupported Media Type
       content:
         application/json:
           schema:
@@ -12455,17 +12482,220 @@ components:
       description: PATCH Product Order Request Example
     updateProductOrder_using_xml_response:
       value: |
-        <?xml version="1.0" encoding="UTF-8"?>
-        <ProductOrder type="ProductOrder">
-          <id>30001</id>
-          <href>https://host:port/productOrderingManagement/v5/productOrder/30001</href>
-          <category>B2B product order</category>
-          <description>Product Order illustration sample</description>
-          <creationDate>2019-04-30T08:13:59.506Z</creationDate>
-          <priority>1</priority>
-          <state>completed</state>
-        </ProductOrder>
-      description: Product Order representation after PATCH (abbreviated)
+          <?xml version="1.0" encoding="UTF-8"?>
+          <ProductOrder type="ProductOrder">
+            <id>30001</id>
+            <href>http://localhost:8080/productOrder/30001</href>
+            <category>B2B product order</category>
+            <description>Product Order illustration sample</description>
+            <priority>1</priority>
+            <state>completed</state>
+            <creationDate>2019-04-30T08:13:59.506Z</creationDate>
+            <requestedStartDate>2019-05-03T08:13:59.506Z</requestedStartDate>
+            <requestedCompletionDate>2019-05-02T08:13:59.506Z</requestedCompletionDate>
+            <expectedCompletionDate>2019-05-02T08:13:59.506Z</expectedCompletionDate>
+            <completionDate>2019-05-02T08:13:59.506Z</completionDate>
+            <externalId type="ExternalIdentifier">
+              <id>456</id>
+              <owner>TMF</owner>
+              <externalIdentifierType>POnumber</externalIdentifierType>
+            </externalId>
+            <channel type="RelatedChannel">
+              <role>Used channel for order capture</role>
+              <channel type="ChannelRef">
+                <id>1</id>
+                <name>Online chanel</name>
+              </channel>
+            </channel>
+            <note type="Note">
+              <id>1</id>
+              <author>Jean Pontus</author>
+              <date>2019-04-30T08:13:59.509Z</date>
+              <text>This is a TMF product order illustration</text>
+            </note>
+            <relatedParty type="RelatedPartyRefOrPartyRoleRef">
+              <role>Seller</role>
+              <partyOrPartyRole type="PartyRef" referredType="Individual">
+                <id>456-dd-df45</id>
+                <href>https://host:port/partyManagement/v5/individual/456-dd-df45</href>
+                <name>Joe Doe</name>
+              </partyOrPartyRole>
+            </relatedParty>
+            <relatedParty type="RelatedPartyRefOrPartyRoleRef">
+              <role>Customer</role>
+              <partyOrPartyRole type="PartyRoleRef" referredType="Customer">
+                <id>ff55-hjy4</id>
+                <href>https://host:port/partyRoleManagement/v5/customer/ff55-hjy4</href>
+                <name>Jean Pontus</name>
+              </partyOrPartyRole>
+            </relatedParty>
+            <productOrderItem type="ProductOrderItem">
+              <id>100</id>
+              <quantity>1</quantity>
+              <action>add</action>
+              <state>completed</state>
+              <productOffering type="ProductOfferingRef">
+                <id>14277</id>
+                <href>https://host:port/productCatalogManagement/v5/productOffering/14277</href>
+                <name>TMF25</name>
+              </productOffering>
+              <productOrderItemRelationship type="OrderItemRelationship">
+                <id>110</id>
+                <relationshipType>bundles</relationshipType>
+              </productOrderItemRelationship>
+              <productOrderItemRelationship type="OrderItemRelationship">
+                <id>120</id>
+                <relationshipType>bundles</relationshipType>
+              </productOrderItemRelationship>
+              <productOrderItemRelationship type="OrderItemRelationship">
+                <id>130</id>
+                <relationshipType>bundles</relationshipType>
+              </productOrderItemRelationship>
+            </productOrderItem>
+            <productOrderItem type="ProductOrderItem">
+              <id>110</id>
+              <quantity>1</quantity>
+              <action>add</action>
+              <state>completed</state>
+              <productOffering type="ProductOfferingRef">
+                <id>14305</id>
+                <href>https://host:port/productCatalogManagement/v5/productOffering/14305</href>
+                <name>TMF Mobile Telephony</name>
+              </productOffering>
+              <product type="Product">
+                <isBundle>false</isBundle>
+                <productSpecification type="ProductSpecificationRef">
+                  <id>14307</id>
+                  <href>https://host:port/productCatalogManagement/v5/productSpecification/14307</href>
+                  <name>Mobile Telephony</name>
+                  <version>1</version>
+                </productSpecification>
+                <productCharacteristic type="StringCharacteristic">
+                  <name>TEL_MSISDN</name>
+                  <id>Char6</id>
+                  <value>415 279 7439</value>
+                  <valueType>string</valueType>
+                </productCharacteristic>
+              </product>
+              <itemPrice type="OrderPrice">
+                <name>Access Fee</name>
+                <description>Access Fee</description>
+                <priceType>nonRecurring</priceType>
+                <price type="Price">
+                  <taxRate>0</taxRate>
+                  <dutyFreeAmount>
+                    <unit>EUR</unit>
+                    <value>0.99</value>
+                  </dutyFreeAmount>
+                  <taxIncludedAmount>
+                    <unit>EUR</unit>
+                    <value>0.99</value>
+                  </taxIncludedAmount>
+                </price>
+              </itemPrice>
+              <payment type="PaymentRef" referredType="CashPayment">
+                <id>2365</id>
+                <href>https://host:port/paymentManagement/v5/cashPayment/2365</href>
+                <name>Cash payment for access fee</name>
+              </payment>
+            </productOrderItem>
+            <productOrderItem type="ProductOrderItem">
+              <id>120</id>
+              <quantity>1</quantity>
+              <action>add</action>
+              <state>completed</state>
+              <billingAccount type="BillingAccountRef">
+                <id>1513</id>
+                <href>https://host:port/billingAccountManagement/v5/billingAccount/1513</href>
+              </billingAccount>
+              <productOffering type="ProductOfferingRef">
+                <id>14344</id>
+                <href>https://host:port/productCatalogManagement/v5/productOffering/14344</href>
+                <name>TMF Tariff Plan</name>
+              </productOffering>
+              <product type="Product">
+                <isBundle>false</isBundle>
+                <productSpecification type="ProductSpecificationRef">
+                  <id>14395</id>
+                  <href>https://host:port/productCatalogManagement/v5/productSpecification/14395</href>
+                  <name>TMF Tariff plan</name>
+                  <version>1</version>
+                </productSpecification>
+              </product>
+              <itemPrice type="OrderPrice">
+                <name>MonthlyFee</name>
+                <description>Tariff plan monthly fee</description>
+                <priceType>recurring</priceType>
+                <recurringChargePeriod>month</recurringChargePeriod>
+                <price type="Price">
+                  <taxRate>0</taxRate>
+                  <dutyFreeAmount>
+                    <unit>EUR</unit>
+                    <value>2E+1</value>
+                  </dutyFreeAmount>
+                  <taxIncludedAmount>
+                    <unit>EUR</unit>
+                    <value>2E+1</value>
+                  </taxIncludedAmount>
+                </price>
+                <priceAlteration type="PriceAlteration">
+                  <applicationDuration>3</applicationDuration>
+                  <description>20% for first 3 months</description>
+                  <name>WelcomeDiscount</name>
+                  <priceType>recurring</priceType>
+                  <priority>1</priority>
+                  <recurringChargePeriod>month</recurringChargePeriod>
+                  <price type="Price">
+                    <percentage>20</percentage>
+                    <taxRate>0</taxRate>
+                  </price>
+                </priceAlteration>
+              </itemPrice>
+              <itemTerm type="OrderTerm">
+                <description>Tariff plan 12 Months commitment</description>
+                <name>12Months</name>
+                <duration type="Duration">
+                  <amount>12</amount>
+                  <units>month</units>
+                </duration>
+              </itemTerm>
+              <productOrderItemRelationship type="OrderItemRelationship">
+                <id>110</id>
+                <relationshipType>reliesOn</relationshipType>
+              </productOrderItemRelationship>
+            </productOrderItem>
+            <productOrderItem type="ProductOrderItem">
+              <id>130</id>
+              <quantity>1</quantity>
+              <action>add</action>
+              <state>completed</state>
+              <productOffering type="ProductOfferingRef">
+                <id>14354</id>
+                <href>https://host:port/productCatalogManagement/v5/productOffering/14354</href>
+                <name>Coverage Options</name>
+              </productOffering>
+              <product type="Product">
+                <isBundle>false</isBundle>
+                <productSpecification type="ProductSpecificationRef">
+                  <id>14353</id>
+                  <href>https://host:port/productCatalogManagement/v5/productSpecification/14353</href>
+                  <name>Coverage</name>
+                  <version>1</version>
+                </productSpecification>
+                <productCharacteristic type="StringCharacteristic">
+                  <name>CoverageOptions</name>
+                  <id>Char7</id>
+                  <value>National</value>
+                  <valueType>string</valueType>
+                </productCharacteristic>
+              </product>
+              <productOrderItemRelationship type="OrderItemRelationship">
+                <id>110</id>
+                <relationshipType>reliesOn</relationshipType>
+              </productOrderItemRelationship>
+            </productOrderItem>
+          </ProductOrder>
+      description: Product Order representation after PATCH. This is the 200 application/xml body returned for order 30001.
     updateProductOrder_using_json-patch_query_request:
       value:
         - op: replace
