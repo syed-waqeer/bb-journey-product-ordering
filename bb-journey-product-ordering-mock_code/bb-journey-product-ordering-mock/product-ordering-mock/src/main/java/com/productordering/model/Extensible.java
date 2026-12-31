@@ -11,7 +11,7 @@ import java.util.Map;
 
 /**
  * TMF base type. Attributes that have no Java field here are kept in
- * {@code additionalProperties}, so the mock returns everything it was sent.
+ * {@code additionalProperties}, so the service returns everything it was sent.
  */
 @Getter
 @Setter

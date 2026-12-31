@@ -41,7 +41,7 @@ public class ProductOrderServiceImpl implements ProductOrderService {
                                    PatchHandlerRegistry patchHandlers,
                                    EventPublisher events,
                                    ObjectMapper objectMapper,
-                                   @Value("${mock.base-url}") String baseUrl) {
+                                   @Value("${product-ordering.base-url}") String baseUrl) {
         this.repository = repository;
         this.patchHandlers = patchHandlers;
         this.events = events;

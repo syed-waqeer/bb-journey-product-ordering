@@ -95,7 +95,8 @@ public final class XmlCodec {
         try {
             XMLStreamWriter writer = XMLOutputFactory.newInstance().createXMLStreamWriter(out, "UTF-8");
             writer.writeStartDocument("UTF-8", "1.0");
-            writeElement(writer, rootName, node);
+            writer.writeCharacters("\n");
+            writeElement(writer, rootName, node, 0);
             writer.writeEndDocument();
             writer.close();
         } catch (XMLStreamException e) {
@@ -104,13 +105,15 @@ public final class XmlCodec {
         return out.toByteArray();
     }
 
-    private static void writeElement(XMLStreamWriter writer, String name, JsonNode node) throws XMLStreamException {
+    private static void writeElement(XMLStreamWriter writer, String name, JsonNode node, int depth)
+            throws XMLStreamException {
         if (node.isArray()) {
             for (JsonNode element : node) {
-                writeElement(writer, name, element);
+                writeElement(writer, name, element, depth);
             }
             return;
         }
+        indent(writer, depth);
         writer.writeStartElement(name);
         if (node.isObject()) {
             // Attributes have to be written before any child element
@@ -124,12 +127,21 @@ public final class XmlCodec {
                     children.add(field);
                 }
             }
-            for (var child : children) {
-                writeElement(writer, child.getKey().replaceFirst("^@", ""), child.getValue());
+            if (!children.isEmpty()) {
+                writer.writeCharacters("\n");
+                for (var child : children) {
+                    writeElement(writer, child.getKey().replaceFirst("^@", ""), child.getValue(), depth + 1);
+                }
+                indent(writer, depth);
             }
         } else if (!node.isNull()) {
             writer.writeCharacters(node.asText());
         }
         writer.writeEndElement();
+        writer.writeCharacters("\n");
+    }
+
+    private static void indent(XMLStreamWriter writer, int depth) throws XMLStreamException {
+        writer.writeCharacters("  ".repeat(depth));
     }
 }
