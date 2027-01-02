@@ -43,7 +43,7 @@ public class ProductOrderController {
     private final ProductOrderService service;
     private final FieldSelector fieldSelector;
 
-    /** latestVersion is accepted but has no effect: the mock keeps one version of each order. */
+    /** latestVersion is accepted but has no effect: the service keeps one version of each order. */
     @GetMapping(produces = JSON)
     public ResponseEntity<List<JsonNode>> list(
             @RequestParam(name = "fields", required = false) String fields,
@@ -67,7 +67,7 @@ public class ProductOrderController {
                 .body(page.items().stream().map(order -> fieldSelector.select(order, fields)).toList());
     }
 
-    /** requestedCompletionDate is accepted but has no effect in the mock. */
+    /** requestedCompletionDate is accepted but has no effect on this read. */
     @GetMapping(value = "/{id}", produces = JSON)
     public JsonNode get(@PathVariable("id") String id,
                         @RequestParam(name = "fields", required = false) String fields,
