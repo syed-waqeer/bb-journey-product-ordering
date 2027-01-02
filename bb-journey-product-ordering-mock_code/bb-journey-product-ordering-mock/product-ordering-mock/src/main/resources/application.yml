@@ -3,11 +3,13 @@ server:
 
 spring:
   application:
-    name: product-ordering-mock
+    name: product-ordering
   jackson:
     default-property-inclusion: non_null
 
-mock:
+product-ordering:
   # Used to build the href of every resource
   base-url: http://localhost:8080
   seed-data: true
+  # SDLC-593 R6: refuse a PATCH body larger than this. This service accepts application/xml.
+  max-request-bytes: 1048576
