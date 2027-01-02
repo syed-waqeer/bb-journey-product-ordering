@@ -15,7 +15,7 @@ public class HubServiceImpl implements HubService {
     private final HubRepository repository;
     private final String baseUrl;
 
-    public HubServiceImpl(HubRepository repository, @Value("${mock.base-url}") String baseUrl) {
+    public HubServiceImpl(HubRepository repository, @Value("${product-ordering.base-url}") String baseUrl) {
         this.repository = repository;
         this.baseUrl = baseUrl;
     }
